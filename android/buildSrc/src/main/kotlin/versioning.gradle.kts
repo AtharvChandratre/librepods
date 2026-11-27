@@ -24,8 +24,12 @@ require(patch in 0..99)
 require(stage in stageCodes)
 require(buildNumber in 1..99)
 
+// Fork CI sets this to the run number so every push to main is a newer version for Obtainium
+val forkBuild = providers.environmentVariable("FORK_BUILD").orNull?.toInt() ?: 0
+
 val appVersionName = "$major.$minor.$patch" +
-    if (stage == "stable") "" else "-$stage.$buildNumber"
+    (if (stage == "stable") "" else "-$stage.$buildNumber") +
+    (if (forkBuild > 0) "-fork.$forkBuild" else "")
 
 // [M][mm][pp][s][bb]
 val appVersionCode = (
@@ -33,7 +37,8 @@ val appVersionCode = (
     minor * 1_000_000 +
     patch * 10_000 +
     stageCodes.getValue(stage) * 100 +
-    buildNumber
+    buildNumber +
+    forkBuild
     ).also {
         require(it in 1..2_100_000_000L) {
             "versionCode exceeds Android's maximum"
