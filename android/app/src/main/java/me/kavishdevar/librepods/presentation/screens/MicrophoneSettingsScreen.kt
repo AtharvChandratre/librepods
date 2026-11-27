@@ -51,7 +51,7 @@ fun MicrophoneSettingsRoute(
             topPadding = topPadding,
             bottomPadding = bottomPadding,
             onMicrophoneSettingsChanged = {
-                viewModel.setControlCommandInt(id, it)
+                viewModel.setMicMode(it)
             }
         )
     }

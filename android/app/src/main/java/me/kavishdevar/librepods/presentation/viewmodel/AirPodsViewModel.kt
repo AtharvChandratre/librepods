@@ -392,6 +392,12 @@ class AirPodsViewModel(
         setControlCommandValue(identifier, byteArrayOf(value.toByte()))
     }
 
+    // AirPods can come back on "automatic", so AirPodsService re-applies this saved choice
+    fun setMicMode(mode: Int) {
+        sharedPreferences.edit { putInt("mic_mode", mode) }
+        setControlCommandInt(ControlCommandIdentifiers.MIC_MODE, mode)
+    }
+
     fun setControlCommandByte(
         identifier: ControlCommandIdentifiers, value: Byte
     ) {

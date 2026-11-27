@@ -931,6 +931,12 @@ class AirPodsService : Service(), SharedPreferences.OnSharedPreferenceChangeList
                         ?.get(0) ?: 0x00.toByte()))
                     sendANCBroadcast()
                     updateNoiseControlWidget()
+                } else if (command.identifier == AACPManager.Companion.ControlCommandIdentifiers.MIC_MODE.value) {
+                    val saved = sharedPreferences.getInt("mic_mode", -1)
+                    if (saved != -1 && command.value.firstOrNull()?.toInt() != saved) {
+                        Log.d(TAG, "mic mode reported ${command.value.firstOrNull()}, restoring $saved")
+                        aacpManager.sendControlCommand(command.identifier, byteArrayOf(saved.toByte()))
+                    }
                 }
             }
 
