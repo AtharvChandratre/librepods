@@ -45,6 +45,8 @@ android {
         }
     }
     namespace = "me.kavishdevar.librepods"
+    // Skip lint's release-only pass: it adds about 50s to every CI release and nothing reads it
+    lint { checkReleaseBuilds = false }
     compileSdk = 37
 
     defaultConfig {
